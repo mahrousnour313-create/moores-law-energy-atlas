@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "قانون مور وطاقة الخوادم" },
+      { name: "description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "قانون مور وطاقة الخوادم" },
+      { property: "og:description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -95,6 +95,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -106,7 +108,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ar" dir="rtl">
       <head>
         <HeadContent />
       </head>
@@ -118,13 +120,33 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const links = [
+  { to: "/", label: "١. قانون مور" },
+  { to: "/challenges", label: "٢. التحديات" },
+  { to: "/datacenters", label: "٣. مراكز البيانات" },
+  { to: "/compare", label: "٤. المقارنة والاختبار" },
+] as const;
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="min-h-screen bg-background pb-10">
+        <nav className="sticky top-0 z-10 bg-background/90 p-3 backdrop-blur">
+          <div className="mx-auto flex max-w-3xl gap-2 overflow-x-auto">
+            {links.map((l) => (
+              <Link key={l.to} to={l.to} activeOptions={{ exact: true }} className="shrink-0 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary shadow-sm" activeProps={{ className: "bg-primary! text-primary-foreground!" }}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+        <main className="mx-auto max-w-3xl px-4 pt-2">
+          <Outlet />
+        </main>
+      </div>
     </QueryClientProvider>
   );
 }

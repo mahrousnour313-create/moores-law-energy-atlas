@@ -1,23 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Accordion, Hero, Section, Tile } from "../components/site";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "قانون مور وطاقة الخوادم — تطور المعالجات" }, { name: "description", content: "مراحل تطور الحواسيب وقانون مور وأثره على استهلاك الطاقة." }] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="space-y-6">
+      <Hero emoji="💻" title="قانون مور وطاقة الخوادم" sub="بين كفاءة المعالجات والطلب المتزايد على الحوسبة" />
+      <Section n={1} title="المقدمة">
+        <p>هل استمرار تصغير حجم المعالجات (تطبيقاً لقانون مور) أدى فعلاً إلى خفض استهلاك الطاقة الكهربائية في الخوادم؟ ده سؤال بحثنا الرئيسي، وفي الصفحات دي هنمشي مع بعض خطوة بخطوة علشان نوصل للإجابة.</p>
+      </Section>
+      <Section n={2} title="مراحل التطور — اضغط على أي جيل">
+        <Accordion items={[
+          { icon: "💡", title: "الصمامات المفرغة", sub: "1940 – 1956", body: "أجهزة ضخمة بتملا أوضة كاملة وبتستهلك كمية كهربا رهيبة وبتطلع حرارة عالية، والعملية الواحدة كانت مكلفة جداً في الطاقة." },
+          { icon: "🔌", title: "الترانزستور", sub: "1956 – 1963", body: "حل محل الصمامات؛ أصغر وأسرع وأقل استهلاكاً للطاقة بشكل كبير، وأقل في الحرارة والأعطال." },
+          { icon: "🧩", title: "الدوائر المتكاملة", sub: "1964 – 1971", body: "آلاف الترانزستورات على شريحة واحدة، فقلّت الطاقة المطلوبة لكل عملية حسابية بشكل ملحوظ." },
+          { icon: "🔬", title: "المعالجات الدقيقة", sub: "1971 – الآن", body: "مليارات الترانزستورات على شريحة واحدة. وحسب قانون مور عدد الترانزستورات بيتضاعف تقريباً كل سنتين، فالطاقة لكل عملية بتقل جداً." },
+        ]} />
+      </Section>
+      <Section n={3} title="يعني إيه قانون مور؟">
+        <p>توقّع جوردون مور سنة 1965 إن عدد الترانزستورات على الشريحة هيتضاعف تقريباً كل سنتين، مع ثبات التكلفة تقريباً.</p>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Tile icon="📈" title="أكتر" text="ترانزستورات أكتر في نفس المساحة" />
+          <Tile icon="⚡" title="أكفأ" text="طاقة أقل لكل عملية حسابية" />
+          <Tile icon="📏" title="أصغر" text="أحجام بالنانومتر بدل السنتيمتر" />
+        </div>
+      </Section>
     </div>
   );
 }
