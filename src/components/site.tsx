@@ -1,3 +1,4 @@
+import { Tiko } from "./tiko";
 import { useState, type ReactNode } from "react";
 
 export function Hero({ emoji, title, sub }: { emoji: string; title: string; sub: string }) {
@@ -58,7 +59,7 @@ export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: numbe
   return (
     <div className="space-y-4">
       <div className="text-center">
-        <div className="text-7xl">🤖</div>
+        <Tiko />
         <p className="mt-3 rounded-2xl bg-primary p-4 text-primary-foreground">أهلاً! أنا <b>تيكو</b> 💖 يلا نختبر معلوماتك يا شاطرة!</p>
       </div>
       {qs.map((q, i) => (
