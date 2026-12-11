@@ -54,7 +54,7 @@ export function Accordion({ items }: { items: { icon: string; title: string; sub
   );
 }
 
-export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: number }[] }) {
+export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: number; explain: string }[] }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
   return (
     <div className="space-y-4">
@@ -76,6 +76,13 @@ export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: numbe
               );
             })}
           </div>
+          {picked[i] !== undefined && (picked[i] === q.answer ? (
+            <p className="mt-3 rounded-xl bg-green-200 p-3 text-sm font-extrabold text-green-900">شطووووور 🎉 إجابة صح!</p>
+          ) : (
+            <p className="mt-3 rounded-xl bg-red-200 p-3 text-sm leading-loose text-red-900">
+              <b>مش كده 💖</b> {q.explain}
+            </p>
+          ))}
         </div>
       ))}
     </div>
