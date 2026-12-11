@@ -81,10 +81,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "رحلة مور مع تيكو 🎀" },
+      { title: "رحلة تطور التقنيات" },
       { name: "description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "رحلة مور مع تيكو 🎀" },
+      { property: "og:title", content: "رحلة تطور التقنيات" },
       { property: "og:description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
