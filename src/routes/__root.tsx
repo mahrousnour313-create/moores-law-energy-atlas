@@ -87,10 +87,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { name: "apple-mobile-web-app-title", content: "رحلة التقنيات" },
-      { title: "رحلة تطور التقنيات" },
+      { title: "رحلة مور في تطور التقنيات 🚀" },
       { name: "description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "رحلة تطور التقنيات" },
+      { property: "og:title", content: "رحلة مور في تطور التقنيات 🚀" },
       { property: "og:description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -129,7 +129,7 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-const SITE_NAME = "رحلة تطور التقنيات";
+const SITE_NAME = "رحلة مور في تطور التقنيات 🚀";
 
 function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
   return (

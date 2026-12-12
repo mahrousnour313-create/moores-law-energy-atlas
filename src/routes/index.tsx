@@ -2,14 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Accordion, Hero, Section, Tile } from "../components/site";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "رحلة تطور التقنيات" }, { name: "description", content: "مراحل تطور الحواسيب وقانون مور وأثره على استهلاك الطاقة." }] }),
+  head: () => ({ meta: [{ title: "رحلة مور في تطور التقنيات 🚀" }, { name: "description", content: "مراحل تطور الحواسيب وقانون مور وأثره على استهلاك الطاقة." }] }),
   component: Index,
 });
 
 function Index() {
   return (
     <div className="space-y-6">
-      <Hero emoji="💻" title="رحلة تطور التقنيات" sub="بين كفاءة المعالجات والطلب المتزايد على الحوسبة" />
+      <Hero emoji="💻" title="رحلة مور في تطور التقنيات 🚀" sub="بين كفاءة المعالجات والطلب المتزايد على الحوسبة" />
       <Section n={1} title="المقدمة">
         <p>هل استمرار تصغير حجم المعالجات (تطبيقاً لقانون مور) أدى فعلاً إلى خفض استهلاك الطاقة الكهربائية في الخوادم؟ ده سؤال بحثنا الرئيسي، وفي الصفحات دي هنمشي مع بعض خطوة بخطوة علشان نوصل للإجابة.</p>
       </Section>
