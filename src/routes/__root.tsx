@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "رحلة التقنيات" },
+      { name: "apple-mobile-web-app-title", content: "رحلة مور 🚀" },
       { title: "رحلة مور في تطور التقنيات 🚀" },
       { name: "description", content: "مشروع بحثي عن قانون مور واستهلاك الطاقة في الخوادم" },
       { name: "author", content: "Lovable" },
