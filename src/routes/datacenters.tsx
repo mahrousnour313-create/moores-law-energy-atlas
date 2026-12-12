@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero, Section, Tile } from "../components/site";
+import { Footprint } from "../components/footprint";
 
 export const Route = createFileRoute("/datacenters")({
   head: () => ({ meta: [{ title: "الطلب على الخدمات الرقمية ومراكز البيانات" }, { name: "description", content: "السحابة والذكاء الاصطناعي والهواتف وأثرها على طاقة مراكز البيانات." }] }),
@@ -36,8 +37,8 @@ function Page() {
         <p>رغم إن كل خادم بقى أكفأ بكتير، عدد الخوادم والعمليات زاد بشكل ضخم، فاستهلاك مراكز البيانات الكلي للطاقة في ارتفاع. تقارير وكالة الطاقة الدولية بتقدّره بحوالي 1–1.5% من كهربا العالم، ومتوقع يتضاعف مع انتشار الذكاء الاصطناعي.</p>
         <div className="rounded-2xl bg-secondary p-4 text-center font-bold text-primary">كفاءة أعلى للمعالج ➕ طلب أكبر بكتير ⬅️ استهلاك كلي أعلى</div>
       </Section>
-      <Section n={4} title="استطلاع رأي">
-        <p>اسألي زمايلك: بتستخدمي كام ساعة في اليوم خدمات رقمية وسحابية؟ وقارني النتايج علشان تعرفي حجم الطلب الحقيقي.</p>
+      <Section n={4} title="احسبي بصمتك الرقمية 🔋">
+        <Footprint />
       </Section>
     </div>
   );
