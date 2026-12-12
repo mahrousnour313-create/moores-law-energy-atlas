@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -154,6 +155,9 @@ const links = [
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const current = links.findIndex((l) => l.to === pathname);
+  const next = current >= 0 && current < links.length - 1 ? links[current + 1] : null;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -177,10 +181,22 @@ function RootComponent() {
         <main className="mx-auto max-w-3xl px-4 pt-2">
           <Outlet />
         </main>
-        <footer className="mx-auto max-w-3xl px-4 pt-8 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-sm">
-            <BrandMark className="h-6 w-6" />
-            <span className="text-sm font-bold text-primary">{SITE_NAME}</span>
+        <footer className="mx-auto max-w-3xl space-y-4 px-4 pt-8 text-center">
+          {next && (
+            <Link
+              to={next.to}
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-base font-extrabold text-primary-foreground shadow-md transition-colors hover:bg-primary/90"
+            >
+              <span>التالي</span>
+              <span>{next.label}</span>
+              <span aria-hidden="true">←</span>
+            </Link>
+          )}
+          <div className="flex justify-center">
+            <div className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-sm">
+              <BrandMark className="h-6 w-6" />
+              <span className="text-sm font-bold text-primary">{SITE_NAME}</span>
+            </div>
           </div>
         </footer>
       </div>
