@@ -128,6 +128,23 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+const SITE_NAME = "رحلة تطور التقنيات";
+
+function BrandMark({ className = "h-9 w-9" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 220" className={className} aria-hidden="true">
+      <line x1="100" y1="30" x2="100" y2="12" stroke="#e8559a" strokeWidth="5" />
+      <circle cx="100" cy="10" r="8" fill="#7fd6e6" />
+      <rect x="45" y="28" width="110" height="88" rx="30" fill="#ec6aa8" />
+      <rect x="58" y="42" width="84" height="60" rx="22" fill="#fff" />
+      <circle cx="83" cy="70" r="12" fill="#3b2a4a" /><circle cx="117" cy="70" r="12" fill="#3b2a4a" />
+      <circle cx="87" cy="66" r="4" fill="#fff" /><circle cx="121" cy="66" r="4" fill="#fff" />
+      <ellipse cx="68" cy="88" rx="7" ry="4" fill="#f9b6d2" /><ellipse cx="132" cy="88" rx="7" ry="4" fill="#f9b6d2" />
+      <path d="M92 88 Q100 95 108 88" stroke="#3b2a4a" strokeWidth="3" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 const links = [
   { to: "/", label: "١. قانون مور" },
   { to: "/challenges", label: "٢. التحديات" },
@@ -143,17 +160,29 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="min-h-screen bg-background pb-10">
         <nav className="sticky top-0 z-10 bg-background/90 p-3 backdrop-blur">
-          <div className="mx-auto flex max-w-3xl gap-2 overflow-x-auto">
-            {links.map((l) => (
-              <Link key={l.to} to={l.to} activeOptions={{ exact: true }} className="shrink-0 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary shadow-sm" activeProps={{ className: "bg-primary! text-primary-foreground!" }}>
-                {l.label}
-              </Link>
-            ))}
+          <div className="mx-auto flex max-w-3xl flex-col gap-2">
+            <Link to="/" className="flex items-center gap-2 self-start">
+              <BrandMark />
+              <span className="text-xl font-extrabold text-primary">{SITE_NAME}</span>
+            </Link>
+            <div className="flex gap-2 overflow-x-auto">
+              {links.map((l) => (
+                <Link key={l.to} to={l.to} activeOptions={{ exact: true }} className="shrink-0 rounded-full bg-card px-4 py-2 text-sm font-bold text-primary shadow-sm" activeProps={{ className: "bg-primary! text-primary-foreground!" }}>
+                  {l.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </nav>
         <main className="mx-auto max-w-3xl px-4 pt-2">
           <Outlet />
         </main>
+        <footer className="mx-auto max-w-3xl px-4 pt-8 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-sm">
+            <BrandMark className="h-6 w-6" />
+            <span className="text-sm font-bold text-primary">{SITE_NAME}</span>
+          </div>
+        </footer>
       </div>
     </QueryClientProvider>
   );
