@@ -198,6 +198,7 @@ function RootComponent() {
               <span className="text-sm font-bold text-primary">{SITE_NAME}</span>
             </div>
           </div>
+          <p className="text-base font-bold text-primary">مجموعة البشمهندسات</p>
         </footer>
       </div>
     </QueryClientProvider>
