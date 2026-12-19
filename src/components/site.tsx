@@ -56,6 +56,10 @@ export function Accordion({ items }: { items: { icon: string; title: string; sub
 
 export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: number; explain: string }[] }) {
   const [picked, setPicked] = useState<Record<number, number>>({});
+  const complete = qs.length > 0 && qs.every((_, i) => picked[i] !== undefined);
+  const score = qs.reduce((total, q, i) => total + (picked[i] === q.answer ? 1 : 0), 0);
+  const ratio = score / qs.length;
+  const mood = ratio >= 0.8 ? "celebrating" : ratio >= 0.5 ? "happy" : "encouraging";
   return (
     <div className="space-y-4">
       <div className="text-center">
@@ -63,7 +67,7 @@ export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: numbe
         <p className="mt-3 rounded-2xl bg-primary p-4 text-primary-foreground">أهلاً! أنا <b>تيكو</b> 💖 يلا نختبر معلوماتك يا شاطرة!</p>
       </div>
       {qs.map((q, i) => (
-        <div key={q.q} className="rounded-2xl border-2 border-secondary p-4">
+        <div key={q.q} role="group" aria-label={q.q} className="rounded-2xl border-2 border-secondary p-4">
           <p className="mb-3 font-bold">{i + 1}. {q.q}</p>
           <div className="space-y-2">
             {q.options.map((o, j) => {
@@ -85,6 +89,21 @@ export function Quiz({ qs }: { qs: { q: string; options: string[]; answer: numbe
           ))}
         </div>
       ))}
+      {complete && (
+        <section role="status" aria-live="polite" aria-atomic="true" aria-label="نتيجة الاختبار" className="rounded-3xl border-2 border-primary bg-secondary p-5">
+          <h2 className="mb-4 text-center text-2xl font-extrabold text-primary">نتيجة الاختبار</h2>
+          <div className="flex items-center justify-center gap-3 sm:gap-6">
+            <Tiko mood={mood} className="h-28 w-28 sm:h-40 sm:w-40" />
+            <div className="min-w-0 text-center">
+              <p className="text-lg font-bold text-primary">درجتك</p>
+              <p className="whitespace-nowrap text-2xl font-extrabold text-primary sm:text-3xl">{score} من {qs.length}</p>
+            </div>
+          </div>
+          <p className="mt-4 text-center font-bold text-primary">
+            {mood === "celebrating" ? "شطووووور! تيكو فرحانة بيكي جدًا 🎉" : mood === "happy" ? "برافو عليكي! نتيجة حلوة، وراجعي اللي غلطتي فيه 💖" : "متزعليش! تيكو معاكي، راجعي التفسيرات وحاولي تاني 💪"}
+          </p>
+        </section>
+      )}
     </div>
   );
 }
