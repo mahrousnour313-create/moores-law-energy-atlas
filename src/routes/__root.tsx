@@ -195,10 +195,9 @@ function RootComponent() {
           <div className="flex justify-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 shadow-sm">
               <BrandMark className="h-6 w-6" />
-              <span className="text-sm font-bold text-primary">{SITE_NAME}</span>
+              <span className="text-sm font-bold text-primary">مجموعة البشمهندسات</span>
             </div>
           </div>
-          <p className="text-base font-bold text-primary">مجموعة البشمهندسات</p>
         </footer>
       </div>
     </QueryClientProvider>
